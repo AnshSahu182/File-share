@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroVault Drop — Secure PIN-Gated File Share</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Client-side QR generator & MQTT-over-WebSocket signaling library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="net-dot"></span>
+        <span>ZeroVault Drop</span>
+      </div>
+      <div class="status-pill" id="global-status">Checking network...</div>
+    </header>
+
+    <!-- ================= SENDER VIEW ================= -->
+    <main id="sender-view" class="card hidden">
+      <h1>Share Files Securely</h1>
+      <p class="subtitle">
+        No server upload. Keep this tab open until all files finish transferring.
+      </p>
+
+      <!-- Shown automatically when opened via file:// or non-HTTPS http:// -->
+      <div id="https-notice" class="notice-box hidden">
+        <div class="notice-title">HTTPS URL Required for Remote Receivers</div>
+        <p class="notice-text">
+          You opened this page locally (<code>file://</code> or <code>http://</code>), which another device cannot open.
+          Open this website from an <strong>https://</strong> host (e.g. Netlify Drop, GitHub Pages, or ngrok), or paste your hosted <strong>https://</strong> URL below so generated links &amp; QR codes work anywhere:
+        </p>
+        <div class="copy-input-row">
+          <input id="public-base-url" type="url" placeholder="https://your-site.netlify.app/" />
+          <button id="btn-save-base-url" class="btn btn-primary btn-small" type="button">Use HTTPS URL</button>
+          <button id="btn-clear-base-url" class="btn btn-secondary btn-small hidden" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Step 1: File Selection -->
+      <section id="sender-pick-section">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input id="file-input" type="file" multiple hidden />
+          <div class="dropzone-icon">📁</div>
+          <div class="dropzone-title">Click or drag &amp; drop files here</div>
+          <div class="dropzone-hint">Select one or multiple files of any type</div>
+        </label>
+
+        <div id="selected-files-wrap" class="hidden">
+          <div class="section-label">Selected Files (<span id="file-count">0</span> · <span id="file-total-size">0 B</span>)</div>
+          <ul id="selected-files-list" class="file-list"></ul>
+          <div class="actions-row">
+            <button id="btn-clear-files" class="btn btn-secondary" type="button">Clear</button>
+            <button id="btn-create-share" class="btn btn-primary" type="button">Generate Link, QR &amp; PIN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Active Share (Link + QR + 6-Digit PIN) -->
+      <section id="sender-share-section" class="hidden">
+        <div class="pin-box">
+          <div class="pin-label">6-Digit PIN Password (Share separately via SMS / WhatsApp)</div>
+          <div class="pin-row">
+            <span id="sender-pin" class="pin-code">------</span>
+            <button id="btn-copy-pin" class="btn btn-small" type="button">Copy PIN</button>
+          </div>
+          <div class="pin-note">Not embedded in the link or QR code. Max 3 wrong attempts allowed.</div>
+        </div>
+
+        <div class="share-grid">
+          <div class="qr-panel">
+            <div id="qr-container" class="qr-box" aria-label="Share QR Code"></div>
+            <div class="qr-actions">
+              <button id="btn-copy-qr" class="btn btn-small" type="button">Copy QR</button>
+              <button id="btn-download-qr" class="btn btn-small btn-secondary" type="button">Save QR</button>
+            </div>
+          </div>
+
+          <div class="link-panel">
+            <label class="section-label" for="share-link-input">Share Link (No password inside)</label>
+            <div class="copy-input-row">
+              <input id="share-link-input" type="text" readonly />
+              <button id="btn-copy-link" class="btn btn-primary btn-small" type="button">Copy Link</button>
+            </div>
+            <div id="share-link-warning" class="warn-text hidden">
+              This link is local (not <code>https://</code>). Remote browsers cannot open it until you host the site over HTTPS or enter your hosted HTTPS URL above.
+            </div>
+
+            <div class="live-box">
+              <div class="live-row">
+                <span>Receiver Attempts:</span>
+                <strong id="sender-attempts">0 / 3 wrong</strong>
+              </div>
+              <div class="live-row">
+                <span>Session State:</span>
+                <strong id="sender-state">Waiting for receiver...</strong>
+              </div>
+            </div>
+
+            <div id="sender-progress-wrap" class="progress-wrap hidden">
+              <div class="progress-head">
+                <span id="sender-progress-label">Sending...</span>
+                <span id="sender-progress-pct">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="sender-progress-bar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <button id="btn-destroy-now" class="btn btn-danger btn-full" type="button">
+              Destroy Link &amp; Cancel
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Sender Destroyed / Finished View -->
+      <section id="sender-destroyed-section" class="hidden state-box">
+        <div id="sender-destroyed-icon" class="state-icon">🔥</div>
+        <h2 id="sender-destroyed-title">Link &amp; QR Destroyed</h2>
+        <p id="sender-destroyed-msg" class="subtitle"></p>
+        <button id="btn-sender-reset" class="btn btn-primary" type="button">Share New Files</button>
+      </section>
+    </main>
+
+    <!-- ================= RECEIVER VIEW ================= -->
+    <main id="receiver-view" class="card hidden">
+      <h1>Receive Files</h1>
+      <p class="subtitle">
+        Direct encrypted transfer. Keep both devices connected to the internet.
+      </p>
+
+      <!-- Step 1: Enter 6-Digit PIN -->
+      <section id="recv-pin-section">
+        <div class="pin-entry-box">
+          <label class="section-label" for="recv-pin-input">Enter 6-Digit PIN from Sender</label>
+          <input
+            id="recv-pin-input"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="6"
+            placeholder="000000"
+            autocomplete="off"
+          />
+          <div id="recv-pin-error" class="error-text hidden"></div>
+          <button id="btn-verify-pin" class="btn btn-primary btn-full" type="button">
+            Verify PIN &amp; Start Transfer
+          </button>
+          <p class="hint-text" id="recv-attempts-hint">You have 3 attempts before the link is permanently destroyed.</p>
+        </div>
+      </section>
+
+      <!-- Step 2: Transferring & Completed Downloads -->
+      <section id="recv-transfer-section" class="hidden">
+        <div class="live-box">
+          <div class="live-row">
+            <span>Status:</span>
+            <strong id="recv-state">Connecting...</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="recv-progress-label">Preparing...</span>
+            <span id="recv-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="recv-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="recv-files-wrap" class="hidden">
+          <div class="section-label">Files</div>
+          <ul id="recv-files-list" class="file-list"></ul>
+        </div>
+      </section>
+
+      <!-- Step 3: Receiver Destroyed / Expired View -->
+      <section id="recv-destroyed-section" class="hidden state-box">
+        <div class="state-icon">🚫</div>
+        <h2 id="recv-destroyed-title">Link Unavailable</h2>
+        <p id="recv-destroyed-msg" class="subtitle"></p>
+        <a href="./" class="btn btn-secondary">Go to Home (Send Files)</a>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Files stream directly between browsers via WebRTC · 0 bytes stored on any server · Link, QR &amp; PIN self-destruct after use or 3 wrong PINs.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
