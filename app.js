@@ -17,7 +17,6 @@
   const CHUNK_SIZE = 16384; // 16 KB safe across all WebRTC browsers
   const MAX_BUFFERED_AMOUNT = 262144; // 256 KB backpressure threshold
   const DESTROYED_STORAGE_KEY = "zerovault_destroyed_rooms";
-  const PUBLIC_URL_STORAGE_KEY = "zerovault_public_base_url";
 
   // DOM helpers
   const $ = (id) => document.getElementById(id);
@@ -225,12 +224,65 @@
     }
   }
 
+  function showView(viewName) {
+    const views = {
+      home: $("home-view"),
+      "receive-join": $("receive-join-view"),
+      sender: $("sender-view"),
+      receiver: $("receiver-view"),
+    };
+    Object.entries(views).forEach(([key, el]) => {
+      if (key === viewName) show(el);
+      else hide(el);
+    });
+
+    if (viewName === "home") {
+      hide($("nav-send-btn"));
+      hide($("nav-recv-btn"));
+    } else if (viewName === "receiver") {
+      hide($("nav-send-btn"));
+      hide($("nav-recv-btn"));
+    } else {
+      show($("nav-send-btn"));
+      show($("nav-recv-btn"));
+    }
+  }
+
+  function parseRoomInput(raw) {
+    const text = (raw || "").trim();
+    if (!text) return null;
+    if (/^[a-f0-9]{8,32}$/i.test(text)) {
+      return text;
+    }
+    try {
+      const parsed = new URL(text);
+      const id = parsed.searchParams.get("room");
+      if (id && /^[a-f0-9]{8,32}$/i.test(id)) {
+        return id;
+      }
+    } catch {}
+    const match = text.match(/[?&]room=([a-f0-9]{8,32})/i);
+    return match ? match[1] : null;
+  }
+
   // =========================================================================
   // SENDER FLOW
   // =========================================================================
+  let senderInitialized = false;
+  let senderHasActiveShare = false;
+  let resetSenderFn = null;
+
   function initSender() {
-    show($("sender-view"));
+    showView("sender");
     updateNetworkIndicator("Ready to share");
+
+    if (senderInitialized) {
+      if (!senderHasActiveShare && resetSenderFn) {
+        resetSenderFn();
+      }
+      return;
+    }
+    senderInitialized = true;
 
     const fileInput = $("file-input");
     const dropzone = $("dropzone");
@@ -248,6 +300,24 @@
     let isDestroyed = false;
     let transferInProgress = false;
     const pendingChallenges = new Map(); // clientId -> nonce
+
+    resetSenderFn = () => {
+      selectedFiles = [];
+      roomId = null;
+      senderPin = null;
+      wrongAttempts = 0;
+      verifiedClientId = null;
+      isDestroyed = false;
+      transferInProgress = false;
+      senderHasActiveShare = false;
+      pendingChallenges.clear();
+      renderSelectedFiles();
+      show($("sender-pick-section"));
+      hide($("sender-share-section"));
+      hide($("sender-destroyed-section"));
+      hide($("sender-progress-wrap"));
+      show($("btn-back-from-sender"));
+    };
 
     function renderSelectedFiles() {
       filesList.innerHTML = "";
@@ -302,80 +372,8 @@
       renderSelectedFiles();
     });
 
-    function getSavedPublicBaseUrl() {
-      try {
-        return localStorage.getItem(PUBLIC_URL_STORAGE_KEY) || "";
-      } catch {
-        return "";
-      }
-    }
-
-    function normalizeHttpsBaseUrl(raw) {
-      const parsed = new URL(raw.trim());
-      if (parsed.protocol !== "https:") {
-        throw new Error("URL must start with https://");
-      }
-      parsed.search = "";
-      parsed.hash = "";
-      return parsed.toString();
-    }
-
-    function refreshShareTargetUI() {
-      if (roomId && !isDestroyed) {
-        const shareUrl = buildShareUrl(roomId);
-        $("share-link-input").value = shareUrl;
-        renderQr(shareUrl);
-        if (shareUrl.startsWith("https://")) {
-          hide($("share-link-warning"));
-        } else {
-          show($("share-link-warning"));
-        }
-      }
-    }
-
-    function initHttpsNotice() {
-      const notice = $("https-notice");
-      const input = $("public-base-url");
-      const btnClear = $("btn-clear-base-url");
-      if (window.location.protocol === "https:") {
-        hide(notice);
-        return;
-      }
-      show(notice);
-      const saved = getSavedPublicBaseUrl();
-      if (saved) {
-        input.value = saved;
-        show(btnClear);
-      }
-
-      $("btn-save-base-url").addEventListener("click", () => {
-        try {
-          const clean = normalizeHttpsBaseUrl(input.value);
-          localStorage.setItem(PUBLIC_URL_STORAGE_KEY, clean);
-          input.value = clean;
-          show(btnClear);
-          refreshShareTargetUI();
-          toast("HTTPS base URL saved! Links & QR codes will use https://");
-        } catch (err) {
-          toast(err.message || "Enter a valid https:// URL");
-        }
-      });
-
-      btnClear.addEventListener("click", () => {
-        localStorage.removeItem(PUBLIC_URL_STORAGE_KEY);
-        input.value = "";
-        hide(btnClear);
-        refreshShareTargetUI();
-        toast("Reset to current page URL");
-      });
-    }
-
-    initHttpsNotice();
-
     function buildShareUrl(id) {
-      const savedHttps = window.location.protocol !== "https:" ? getSavedPublicBaseUrl() : "";
-      const base = savedHttps || window.location.href;
-      const url = new URL(base);
+      const url = new URL(window.location.href);
       url.search = `?room=${encodeURIComponent(id)}`;
       url.hash = "";
       return url.toString();
@@ -485,6 +483,8 @@
       if (isDestroyed) return;
       isDestroyed = true;
       transferInProgress = false;
+      senderHasActiveShare = false;
+      show($("btn-back-from-sender"));
 
       if (roomId) {
         markRoomDestroyedLocally(roomId);
@@ -536,7 +536,8 @@
     });
 
     $("btn-sender-reset").addEventListener("click", () => {
-      window.location.href = window.location.pathname;
+      if (resetSenderFn) resetSenderFn();
+      updateNetworkIndicator("Ready to share");
     });
 
     async function streamAllFilesOverChannel(dc) {
@@ -773,12 +774,9 @@
         $("sender-attempts").textContent = `0 / ${MAX_PIN_ATTEMPTS} wrong`;
         $("sender-state").textContent = "Waiting for receiver...";
         renderQr(shareUrl);
-        if (shareUrl.startsWith("https://")) {
-          hide($("share-link-warning"));
-        } else {
-          show($("share-link-warning"));
-        }
 
+        senderHasActiveShare = true;
+        hide($("btn-back-from-sender"));
         hide($("sender-pick-section"));
         show($("sender-share-section"));
         updateNetworkIndicator("Waiting for receiver");
@@ -795,7 +793,7 @@
   // RECEIVER FLOW
   // =========================================================================
   function initReceiver(roomId) {
-    show($("receiver-view"));
+    showView("receiver");
     updateNetworkIndicator("Connecting to room...");
 
     if (isRoomDestroyedLocally(roomId)) {
@@ -1139,15 +1137,94 @@
   }
 
   // =========================================================================
+  // HOME & NAVIGATION FLOW
+  // =========================================================================
+  function initHomeNavigation() {
+    const joinInput = $("join-room-input");
+    const joinError = $("join-room-error");
+
+    function openHome() {
+      if (senderHasActiveShare) {
+        toast("Cancel or finish your active share first.");
+        return;
+      }
+      showView("home");
+      updateNetworkIndicator("Online");
+    }
+
+    function openReceiveJoin() {
+      if (senderHasActiveShare) {
+        toast("Cancel or finish your active share first.");
+        return;
+      }
+      hide(joinError);
+      joinInput.value = "";
+      showView("receive-join");
+      updateNetworkIndicator("Enter room link");
+      joinInput.focus();
+    }
+
+    function openSend() {
+      initSender();
+    }
+
+    $("brand-home-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (window.location.search.includes("room=") || !$("receiver-view").classList.contains("hidden")) {
+        window.location.href = window.location.pathname;
+        return;
+      }
+      openHome();
+    });
+
+    $("btn-go-send").addEventListener("click", openSend);
+    $("btn-go-receive").addEventListener("click", openReceiveJoin);
+    $("nav-send-btn").addEventListener("click", openSend);
+    $("nav-recv-btn").addEventListener("click", openReceiveJoin);
+    $("footer-send-link").addEventListener("click", openSend);
+    $("footer-recv-link").addEventListener("click", openReceiveJoin);
+    $("footer-how-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!senderHasActiveShare && !window.location.search.includes("room=")) {
+        openHome();
+        $("how-it-works").scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.href = `${window.location.pathname}#how-it-works`;
+      }
+    });
+
+    $("btn-back-from-join").addEventListener("click", openHome);
+    $("btn-back-from-sender").addEventListener("click", openHome);
+
+    joinInput.addEventListener("input", () => hide(joinError));
+    joinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-join-room").click();
+    });
+
+    $("btn-join-room").addEventListener("click", () => {
+      const parsedId = parseRoomInput(joinInput.value);
+      if (!parsedId) {
+        joinError.textContent = "Please paste a valid share link (with ?room=...) or room code.";
+        show(joinError);
+        return;
+      }
+      initReceiver(parsedId);
+    });
+  }
+
+  // =========================================================================
   // ENTRYPOINT
   // =========================================================================
   window.addEventListener("DOMContentLoaded", () => {
+    initHomeNavigation();
+
     const params = new URLSearchParams(window.location.search);
     const roomId = params.get("room");
     if (roomId && /^[a-f0-9]{8,32}$/i.test(roomId)) {
       initReceiver(roomId);
     } else {
-      initSender();
+      showView("home");
+      updateNetworkIndicator("Online");
     }
   });
 })();
