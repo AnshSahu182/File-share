@@ -1,33 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZeroVault Drop — Share Files Directly Without Uploading | 6-Digit PIN &amp; QR</title>
-  <meta name="description" content="Send and receive files directly browser-to-browser with 0 MB server storage. Protected by a one-time 6-digit PIN (max 3 attempts), QR code, and auto-destructing links." />
-  <meta name="keywords" content="peer to peer file sharing, send files without uploading, webrtc file transfer, pin protected file share, qr code file transfer, self destructing file share" />
+  <meta name="description"
+    content="Send and receive files directly browser-to-browser with 0 MB server storage. Protected by a one-time 6-digit PIN (max 3 attempts), QR code, and auto-destructing links." />
+  <meta name="keywords"
+    content="peer to peer file sharing, send files without uploading, webrtc file transfer, pin protected file share, qr code file transfer, self destructing file share" />
   <meta name="author" content="ZeroVault Drop" />
   <meta name="robots" id="meta-robots" content="index, follow" />
   <meta name="theme-color" content="#09090b" />
-  <link rel="canonical" href="https://zerovaultdrop.example.com/" />
+  <link rel="canonical" href="https://fileshare-henna-nine.vercel.app/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
-  <meta property="og:description" content="Zero-upload WebRTC file sharing guarded by a 6-digit PIN, QR code, and automatic link destruction after transfer." />
-  <meta property="og:url" content="https://zerovaultdrop.example.com/" />
+  <meta property="og:description"
+    content="Zero-upload WebRTC file sharing guarded by a 6-digit PIN, QR code, and automatic link destruction after transfer." />
+  <meta property="og:url" content="https://fileshare-henna-nine.vercel.app/" />
   <meta property="og:site_name" content="ZeroVault Drop" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
-  <meta name="twitter:description" content="Send files browser-to-browser with 0 MB cloud storage, a 6-digit PIN gate, and self-destructing links." />
+  <meta name="twitter:description"
+    content="Send files browser-to-browser with 0 MB cloud storage, a 6-digit PIN gate, and self-destructing links." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data (Schema.org JSON-LD for Rich Results, AEO & GEO) -->
@@ -36,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "ZeroVault Drop",
-    "url": "https://zerovaultdrop.example.com/",
+    "url": "https://fileshare-henna-nine.vercel.app/",
     "description": "Free browser-based peer-to-peer file sharing application that streams files directly without uploading or storing them on servers, protected by a 6-digit PIN and auto-destructing links.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
@@ -139,6 +146,7 @@
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <!-- Subtle ambient grid + glow backdrop -->
   <div class="bg-backdrop" aria-hidden="true">
@@ -151,9 +159,10 @@
     <header class="topbar">
       <a href="index.html" class="brand" id="brand-home-link" title="Back to Home">
         <span class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
           </svg>
         </span>
         <span class="brand-text">ZeroVault <span class="brand-accent">Drop</span></span>
@@ -182,18 +191,21 @@
         </h1>
 
         <p class="hero-desc">
-          ZeroVault Drop streams files straight from your device to the receiver without saving a single byte on any server.
-          Share the generated <strong>link or QR code</strong>, send the <strong>6-digit PIN</strong> separately, and the session permanently destroys itself after delivery—or after 3 wrong PINs.
+          ZeroVault Drop streams files straight from your device to the receiver without saving a single byte on any
+          server.
+          Share the generated <strong>link or QR code</strong>, send the <strong>6-digit PIN</strong> separately, and
+          the session permanently destroys itself after delivery—or after 3 wrong PINs.
         </p>
 
         <!-- Primary Action Choice: Send or Receive -->
         <div class="choice-grid">
           <button id="btn-go-send" class="choice-card choice-send" type="button">
             <div class="choice-icon choice-icon-send" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
             </div>
             <div class="choice-body">
@@ -202,18 +214,21 @@
               <div class="choice-sub">Select files to generate a private link, QR code &amp; 6-digit PIN.</div>
             </div>
             <span class="choice-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
               </svg>
             </span>
           </button>
 
           <button id="btn-go-receive" class="choice-card choice-recv" type="button">
             <div class="choice-icon choice-icon-recv" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
             </div>
             <div class="choice-body">
@@ -222,8 +237,10 @@
               <div class="choice-sub">Paste your share link or room ID and unlock with the sender's PIN.</div>
             </div>
             <span class="choice-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
               </svg>
             </span>
           </button>
@@ -231,15 +248,21 @@
 
         <div class="trust-strip">
           <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
             0 MB server storage
           </span>
           <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
             PIN never stored in URL or QR
           </span>
           <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
             Both devices stay online to stream
           </span>
         </div>
@@ -258,13 +281,16 @@
               <span class="step-num">01</span>
               <div class="feature-icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-7"/>
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM20 14v7h-7" />
                 </svg>
               </div>
             </div>
             <h3>Pick Files &amp; Get QR + PIN</h3>
-            <p>Choose any file(s). We generate a shareable link &amp; QR code plus a separate 6-digit PIN—send them over different chats.</p>
+            <p>Choose any file(s). We generate a shareable link &amp; QR code plus a separate 6-digit PIN—send them over
+              different chats.</p>
           </article>
 
           <article class="feature-card">
@@ -272,12 +298,14 @@
               <span class="step-num">02</span>
               <div class="feature-icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </div>
             </div>
             <h3>Verify PIN (3 Tries Max)</h3>
-            <p>The receiver opens the link or scans the QR and enters the 6-digit PIN. After 3 wrong attempts, access is destroyed.</p>
+            <p>The receiver opens the link or scans the QR and enters the 6-digit PIN. After 3 wrong attempts, access is
+              destroyed.</p>
           </article>
 
           <article class="feature-card">
@@ -285,12 +313,13 @@
               <span class="step-num">03</span>
               <div class="feature-icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               </div>
             </div>
             <h3>Stream Live &amp; Auto-Wipe</h3>
-            <p>Encrypted WebRTC streams directly while both browsers stay online. Once every file arrives, link, QR &amp; PIN expire.</p>
+            <p>Encrypted WebRTC streams directly while both browsers stay online. Once every file arrives, link, QR
+              &amp; PIN expire.</p>
           </article>
         </div>
       </section>
@@ -352,27 +381,36 @@
         <div class="faq-list">
           <article class="faq-item">
             <h3>How can I share files over the internet without uploading them to a server?</h3>
-            <p>ZeroVault Drop uses WebRTC DataChannels to stream file chunks directly from the sender's browser to the receiver's browser in real time. Because files never upload to cloud storage, 0 MB is saved on any server, and both devices simply stay online during the transfer.</p>
+            <p>ZeroVault Drop uses WebRTC DataChannels to stream file chunks directly from the sender's browser to the
+              receiver's browser in real time. Because files never upload to cloud storage, 0 MB is saved on any server,
+              and both devices simply stay online during the transfer.</p>
           </article>
 
           <article class="faq-item">
             <h3>Is the 6-digit PIN stored inside the share link or QR code?</h3>
-            <p>No. The share link and QR code contain only a random room identifier. The 6-digit PIN stays only in the sender's browser memory and is shared separately over SMS, WhatsApp, or voice so anyone intercepting the link still cannot connect without the PIN.</p>
+            <p>No. The share link and QR code contain only a random room identifier. The 6-digit PIN stays only in the
+              sender's browser memory and is shared separately over SMS, WhatsApp, or voice so anyone intercepting the
+              link still cannot connect without the PIN.</p>
           </article>
 
           <article class="faq-item">
             <h3>What happens if someone enters the wrong PIN 3 times?</h3>
-            <p>The sender tracks failed PIN attempts per room. After 3 incorrect PIN entries, the sender immediately closes signaling, wipes session state, and permanently destroys the link, QR code, and PIN to block brute-force attempts.</p>
+            <p>The sender tracks failed PIN attempts per room. After 3 incorrect PIN entries, the sender immediately
+              closes signaling, wipes session state, and permanently destroys the link, QR code, and PIN to block
+              brute-force attempts.</p>
           </article>
 
           <article class="faq-item">
             <h3>Are my files encrypted and deleted after transfer?</h3>
-            <p>Yes. WebRTC DataChannels enforce DTLS encryption during transit, and files are never stored on any server. As soon as the receiver confirms all files have arrived, the one-time link, QR code, and PIN automatically self-destruct.</p>
+            <p>Yes. WebRTC DataChannels enforce DTLS encryption during transit, and files are never stored on any
+              server. As soon as the receiver confirms all files have arrived, the one-time link, QR code, and PIN
+              automatically self-destruct.</p>
           </article>
 
           <article class="faq-item">
             <h3>Do both sender and receiver need to be connected to the internet at the same time?</h3>
-            <p>Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab must remain open and connected to the internet while the receiver downloads the files.</p>
+            <p>Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab
+              must remain open and connected to the internet while the receiver downloads the files.</p>
           </article>
         </div>
       </section>
@@ -382,7 +420,10 @@
     <main id="receive-join-view" class="card hidden">
       <div class="view-header-row">
         <button id="btn-back-from-join" class="btn-back" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
           Back to Home
         </button>
         <span class="view-badge view-badge-recv">Receiver</span>
@@ -396,12 +437,9 @@
       <div class="join-box">
         <label class="section-label" for="join-room-input">Share Link or Room Code</label>
         <div class="copy-input-row">
-          <input
-            id="join-room-input"
-            type="text"
-            placeholder="https://example.com/?room=0cec482f5cd1279c or 0cec482f5cd1279c"
-            autocomplete="off"
-          />
+          <input id="join-room-input" type="text"
+            placeholder="https://fileshare-henna-nine.vercel.app/?room=0cec482f5cd1279c or 0cec482f5cd1279c"
+            autocomplete="off" />
           <button id="btn-join-room" class="btn btn-primary" type="button">Continue</button>
         </div>
         <div id="join-room-error" class="error-text hidden"></div>
@@ -413,7 +451,10 @@
     <main id="sender-view" class="card hidden">
       <div class="view-header-row">
         <button id="btn-back-from-sender" class="btn-back" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
           Back to Home
         </button>
         <span class="view-badge view-badge-send">Sender</span>
@@ -429,10 +470,11 @@
         <label class="dropzone" id="dropzone" for="file-input">
           <input id="file-input" type="file" multiple hidden />
           <div class="dropzone-icon-wrap" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
           <div class="dropzone-title">Click to browse or drag &amp; drop files here</div>
@@ -440,7 +482,8 @@
         </label>
 
         <div id="selected-files-wrap" class="hidden">
-          <div class="section-label">Selected Files (<span id="file-count">0</span> · <span id="file-total-size">0 B</span>)</div>
+          <div class="section-label">Selected Files (<span id="file-count">0</span> · <span id="file-total-size">0
+              B</span>)</div>
           <ul id="selected-files-list" class="file-list"></ul>
           <div class="actions-row">
             <button id="btn-clear-files" class="btn btn-secondary" type="button">Clear All</button>
@@ -530,15 +573,8 @@
       <section id="recv-pin-section">
         <div class="pin-entry-box">
           <label class="section-label" for="recv-pin-input">Enter 6-Digit PIN from Sender</label>
-          <input
-            id="recv-pin-input"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="6"
-            placeholder="000000"
-            autocomplete="off"
-          />
+          <input id="recv-pin-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000"
+            autocomplete="off" />
           <div id="recv-pin-error" class="error-text hidden"></div>
           <button id="btn-verify-pin" class="btn btn-primary btn-full" type="button">
             Verify PIN &amp; Start Transfer
@@ -586,7 +622,8 @@
         <div class="footer-brand">
           <div class="footer-title">ZeroVault Drop</div>
           <p class="footer-desc">
-            Direct browser-to-browser file sharing with 0 MB server storage, 6-digit PIN protection, and self-destructing one-time links.
+            Direct browser-to-browser file sharing with 0 MB server storage, 6-digit PIN protection, and
+            self-destructing one-time links.
           </p>
         </div>
         <div class="footer-links">
@@ -606,4 +643,5 @@
 
   <div id="toast" class="toast hidden" role="status"></div>
 </body>
+
 </html>

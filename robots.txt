@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*?room=
 
-Sitemap: https://zerovaultdrop.example.com/sitemap.xml
+Sitemap: https://fileshare-henna-nine.vercel.app/sitemap.xml

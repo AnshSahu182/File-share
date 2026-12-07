@@ -13,5 +13,5 @@
 - Cost: Free, no account or registration required
 
 ## Pages
-- [Home & File Transfer App](https://zerovaultdrop.example.com/): Send or receive files directly via one-time link, QR code, and 6-digit PIN.
-- [Security & Architecture Guide](https://zerovaultdrop.example.com/security.html): Detailed explanation of zero-upload WebRTC streaming, 6-digit PIN verification, and auto-destruct lifecycle.
+- [Home & File Transfer App](https://fileshare-henna-nine.vercel.app/): Send or receive files directly via one-time link, QR code, and 6-digit PIN.
+- [Security & Architecture Guide](https://fileshare-henna-nine.vercel.app/security.html): Detailed explanation of zero-upload WebRTC streaming, 6-digit PIN verification, and auto-destruct lifecycle.
