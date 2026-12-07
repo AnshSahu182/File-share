@@ -3,11 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroVault Drop — Secure PIN-Gated File Share</title>
+  <title>ZeroVault Drop — Share Files Directly Without Uploading | 6-Digit PIN &amp; QR</title>
+  <meta name="description" content="Send and receive files directly browser-to-browser with 0 MB server storage. Protected by a one-time 6-digit PIN (max 3 attempts), QR code, and auto-destructing links." />
+  <meta name="keywords" content="peer to peer file sharing, send files without uploading, webrtc file transfer, pin protected file share, qr code file transfer, self destructing file share" />
+  <meta name="author" content="ZeroVault Drop" />
+  <meta name="robots" id="meta-robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://zerovaultdrop.example.com/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
+  <meta property="og:description" content="Zero-upload WebRTC file sharing guarded by a 6-digit PIN, QR code, and automatic link destruction after transfer." />
+  <meta property="og:url" content="https://zerovaultdrop.example.com/" />
+  <meta property="og:site_name" content="ZeroVault Drop" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
+  <meta name="twitter:description" content="Send files browser-to-browser with 0 MB cloud storage, a 6-digit PIN gate, and self-destructing links." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (Schema.org JSON-LD for Rich Results, AEO & GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZeroVault Drop",
+    "url": "https://zerovaultdrop.example.com/",
+    "description": "Free browser-based peer-to-peer file sharing application that streams files directly without uploading or storing them on servers, protected by a 6-digit PIN and auto-destructing links.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with WebRTC support",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Zero server file storage (0 MB uploaded)",
+      "Encrypted WebRTC browser-to-browser streaming",
+      "Random 6-digit PIN gate verified by sender",
+      "Automatic link and QR destruction after 3 wrong PINs",
+      "Single-use links that expire once all files finish transferring"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Share Files Directly Without Uploading Using ZeroVault Drop",
+    "description": "Transfer files browser-to-browser across the internet using a one-time link, QR code, and 6-digit PIN.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Pick files and generate QR code, link, and 6-digit PIN",
+        "text": "Select one or multiple files on the sender device to create a one-time room link, QR code, and separate 6-digit PIN."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Share the link and PIN separately to unlock",
+        "text": "Send the link or QR code to the receiver and share the 6-digit PIN separately. The receiver gets up to 3 attempts before the link self-destructs."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Stream files live and auto-destroy access",
+        "text": "Keep both browsers online while files stream encrypted via WebRTC. Once every file arrives, the link, QR code, and PIN are permanently destroyed."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I share files over the internet without uploading them to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ZeroVault Drop uses WebRTC DataChannels to stream file chunks directly from the sender's browser to the receiver's browser in real time. Because files never upload to cloud storage, 0 MB is saved on any server, and both devices simply stay online during the transfer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the 6-digit PIN stored inside the share link or QR code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The share link and QR code contain only a random room identifier. The 6-digit PIN stays only in the sender's browser memory and is shared separately over SMS, WhatsApp, or voice so anyone intercepting the link still cannot connect without the PIN."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if someone enters the wrong PIN 3 times?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The sender tracks failed PIN attempts per room. After 3 incorrect PIN entries, the sender immediately closes signaling, wipes session state, and permanently destroys the link, QR code, and PIN to block brute-force attempts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files encrypted and deleted after transfer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. WebRTC DataChannels enforce DTLS encryption during transit, and files are never stored on any server. As soon as the receiver confirms all files have arrived, the one-time link, QR code, and PIN automatically self-destruct."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do both sender and receiver need to be connected to the internet at the same time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab must remain open and connected to the internet while the receiver downloads the files."
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- Client-side QR generator & MQTT-over-WebSocket signaling library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
@@ -168,6 +294,88 @@
           </article>
         </div>
       </section>
+
+      <!-- GEO Comparison Table -->
+      <section id="comparison" class="guide-section" aria-label="ZeroVault Drop vs Cloud Upload Tools">
+        <div class="section-heading">
+          <span class="section-eyebrow">Why Direct P2P</span>
+          <h2>ZeroVault Drop vs. Traditional Cloud Uploads</h2>
+        </div>
+
+        <div class="table-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>ZeroVault Drop</th>
+                <th>Cloud Upload Sites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Server File Storage</td>
+                <td class="cell-accent">0 MB (Never uploaded)</td>
+                <td>Stored on third-party servers</td>
+              </tr>
+              <tr>
+                <td>Access Protection</td>
+                <td class="cell-accent">6-Digit PIN (3-attempt lock)</td>
+                <td>Often open link only</td>
+              </tr>
+              <tr>
+                <td>Link &amp; QR Lifetime</td>
+                <td class="cell-accent">Self-destructs after transfer</td>
+                <td>Stays active for days or weeks</td>
+              </tr>
+              <tr>
+                <td>Transport Encryption</td>
+                <td class="cell-accent">WebRTC DTLS peer-to-peer</td>
+                <td>Varies by provider</td>
+              </tr>
+              <tr>
+                <td>Account / Sign-up</td>
+                <td class="cell-accent">Not required</td>
+                <td>Often required for large files</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AEO Direct-Answer FAQ -->
+      <section id="faq" class="guide-section" aria-label="Frequently Asked Questions">
+        <div class="section-heading">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>Quick answers about security &amp; transfers</h2>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>How can I share files over the internet without uploading them to a server?</h3>
+            <p>ZeroVault Drop uses WebRTC DataChannels to stream file chunks directly from the sender's browser to the receiver's browser in real time. Because files never upload to cloud storage, 0 MB is saved on any server, and both devices simply stay online during the transfer.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Is the 6-digit PIN stored inside the share link or QR code?</h3>
+            <p>No. The share link and QR code contain only a random room identifier. The 6-digit PIN stays only in the sender's browser memory and is shared separately over SMS, WhatsApp, or voice so anyone intercepting the link still cannot connect without the PIN.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>What happens if someone enters the wrong PIN 3 times?</h3>
+            <p>The sender tracks failed PIN attempts per room. After 3 incorrect PIN entries, the sender immediately closes signaling, wipes session state, and permanently destroys the link, QR code, and PIN to block brute-force attempts.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Are my files encrypted and deleted after transfer?</h3>
+            <p>Yes. WebRTC DataChannels enforce DTLS encryption during transit, and files are never stored on any server. As soon as the receiver confirms all files have arrived, the one-time link, QR code, and PIN automatically self-destruct.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Do both sender and receiver need to be connected to the internet at the same time?</h3>
+            <p>Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab must remain open and connected to the internet while the receiver downloads the files.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- ================= RECEIVE JOIN VIEW (From Home -> Receive) ================= -->
@@ -180,7 +388,7 @@
         <span class="view-badge view-badge-recv">Receiver</span>
       </div>
 
-      <h1>Receive Files</h1>
+      <h2 class="view-title">Receive Files</h2>
       <p class="subtitle">
         Paste the share link or room code from the sender. You'll enter the 6-digit PIN on the next step.
       </p>
@@ -211,7 +419,7 @@
         <span class="view-badge view-badge-send">Sender</span>
       </div>
 
-      <h1>Share Files Securely</h1>
+      <h2 class="view-title">Share Files Securely</h2>
       <p class="subtitle">
         No server upload. Keep this browser tab open and connected until all files finish transferring.
       </p>
@@ -313,7 +521,7 @@
       <div class="view-header-row">
         <span class="view-badge view-badge-recv">Encrypted Receiver Session</span>
       </div>
-      <h1>Unlock &amp; Receive Files</h1>
+      <h2 class="view-title">Unlock &amp; Receive Files</h2>
       <p class="subtitle">
         Direct encrypted stream from sender. Keep both devices online during transfer.
       </p>
@@ -385,6 +593,8 @@
           <button id="footer-send-link" class="footer-link-btn" type="button">Send Files</button>
           <button id="footer-recv-link" class="footer-link-btn" type="button">Receive Files</button>
           <a href="#how-it-works" id="footer-how-link" class="footer-link-btn">How It Works</a>
+          <a href="#faq" id="footer-faq-link" class="footer-link-btn">FAQ</a>
+          <a href="security.html" class="footer-link-btn">Security</a>
         </div>
       </div>
       <div class="footer-bottom">

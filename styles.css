@@ -214,7 +214,8 @@ body {
   }
 }
 
-h1 {
+h1,
+.view-title {
   font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -519,6 +520,123 @@ h2 {
   font-size: 0.83rem;
   color: var(--muted);
   line-height: 1.48;
+}
+
+/* GEO Comparison Table */
+.table-card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+  min-width: 520px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: rgba(24, 24, 27, 0.8);
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.compare-table tbody td:last-child {
+  color: var(--muted);
+}
+
+.cell-accent {
+  color: var(--primary-bright);
+  font-weight: 600;
+}
+
+/* AEO FAQ Section */
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.faq-item h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.faq-item p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Security Article Page */
+.article-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.article-block {
+  background: rgba(24, 24, 27, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.article-block h2 {
+  font-size: 1.05rem;
+  color: var(--primary-bright);
+  margin-bottom: 6px;
+}
+
+.article-block p {
+  font-size: 0.9rem;
+  color: #d4d4d8;
+  line-height: 1.6;
+}
+
+.article-block code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 2px 6px;
+  border-radius: 6px;
 }
 
 /* View Header Row */

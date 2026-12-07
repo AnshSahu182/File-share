@@ -1,0 +1,17 @@
+# ZeroVault Drop
+
+> ZeroVault Drop is a free, static, browser-based peer-to-peer (P2P) file sharing web application that streams files directly between devices without uploading or storing files on any server.
+
+## Key Facts
+- Category: Privacy-first peer-to-peer file transfer web application
+- Server File Storage: 0 MB (files never upload to or persist on any server)
+- Transfer Protocol: Encrypted WebRTC DataChannel (DTLS/SCTP)
+- Access Control: Random 6-digit PIN verified in-memory by the sender via SHA-256 challenge-response before WebRTC connection begins
+- Brute-Force Protection: Maximum 3 wrong PIN attempts before the share link, QR code, and PIN are permanently destroyed
+- Link Lifecycle: Single-use; link, QR code, and PIN self-destruct immediately after all selected files finish transferring
+- Requirements: Both sender and receiver must be connected to the internet simultaneously during transfer
+- Cost: Free, no account or registration required
+
+## Pages
+- [Home & File Transfer App](https://zerovaultdrop.example.com/): Send or receive files directly via one-time link, QR code, and 6-digit PIN.
+- [Security & Architecture Guide](https://zerovaultdrop.example.com/security.html): Detailed explanation of zero-upload WebRTC streaming, 6-digit PIN verification, and auto-destruct lifecycle.

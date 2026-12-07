@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Zero-Upload Architecture | ZeroVault Drop</title>
+  <meta name="description" content="Learn how ZeroVault Drop transfers files directly between browsers using encrypted WebRTC, a 6-digit challenge-response PIN (max 3 attempts), and auto-destructing links." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://zerovaultdrop.example.com/security.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Security &amp; Zero-Upload Architecture | ZeroVault Drop" />
+  <meta property="og:description" content="How ZeroVault Drop protects your files with 0 MB server storage, DTLS encryption, a 6-digit PIN gate, and instant link self-destruction." />
+  <meta property="og:url" content="https://zerovaultdrop.example.com/security.html" />
+  <meta property="og:site_name" content="ZeroVault Drop" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Security &amp; Zero-Upload Architecture | ZeroVault Drop" />
+  <meta name="twitter:description" content="How ZeroVault Drop protects files with 0 MB server storage, WebRTC DTLS encryption, and a 6-digit PIN gate." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How ZeroVault Drop Works: Zero-Upload WebRTC File Sharing & 6-Digit PIN Security",
+    "description": "Technical overview of browser-to-browser file transfer with 0 MB server storage, SHA-256 PIN verification, and auto-destructing links.",
+    "mainEntityOfPage": "https://zerovaultdrop.example.com/security.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroVault Drop"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://zerovaultdrop.example.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Security & Architecture",
+        "item": "https://zerovaultdrop.example.com/security.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="index.html" class="brand" title="Back to Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">ZeroVault <span class="brand-accent">Drop</span></span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html" class="nav-chip">Open Transfer App</a>
+      </div>
+    </header>
+
+    <main class="card article-card">
+      <div class="view-header-row">
+        <a href="index.html" class="btn-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to App
+        </a>
+        <span class="view-badge view-badge-send">Architecture &amp; Security</span>
+      </div>
+
+      <h1>How ZeroVault Drop Protects Every Transfer</h1>
+      <p class="subtitle">
+        A plain-English breakdown of zero-upload WebRTC streaming, 6-digit PIN gating, and one-time link destruction.
+      </p>
+
+      <div class="article-sections">
+        <section class="article-block">
+          <h2>1. Zero Server Storage (No Pre-Upload)</h2>
+          <p>
+            Unlike traditional file-sharing websites that copy your files to cloud storage before generating a link, ZeroVault Drop keeps selected files exclusively on the sender's device. Only tiny session handshake messages pass through signaling; actual file bytes stream directly browser-to-browser only while both devices remain online.
+          </p>
+        </section>
+
+        <section class="article-block">
+          <h2>2. 6-Digit PIN Gate Before Peer Connection</h2>
+          <p>
+            The generated share link and QR code contain only a random room identifier—never the 6-digit PIN. When a receiver opens the link, the sender issues a fresh cryptographic nonce and verifies <code>SHA-256(pin + nonce + roomId)</code> in browser memory. No WebRTC peer connection or ICE candidate is created until the receiver proves the correct PIN.
+          </p>
+        </section>
+
+        <section class="article-block">
+          <h2>3. 3-Attempt Lockout &amp; Instant Self-Destruct</h2>
+          <p>
+            The sender tracks wrong PIN guesses globally per room. After <strong>3 incorrect PIN attempts</strong>, or immediately after the receiver confirms all files have arrived, the link, QR code, and PIN are permanently destroyed and marked unusable.
+          </p>
+        </section>
+
+        <section class="article-block">
+          <h2>4. Encrypted Stream &amp; Network Honesty</h2>
+          <p>
+            Every WebRTC <code>RTCDataChannel</code> enforces <strong>DTLS encryption</strong> in transit. Because direct peer-to-peer WebRTC packets travel straight between sender and receiver for maximum speed without a relay server, both devices should share links and PINs only with intended recipients (or use a VPN if strict IP masking is required).
+          </p>
+        </section>
+      </div>
+
+      <div class="actions-row">
+        <a href="index.html" class="btn btn-primary">Start Sharing Files</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-title">ZeroVault Drop</div>
+          <p class="footer-desc">
+            Direct browser-to-browser file sharing with 0 MB server storage, 6-digit PIN protection, and self-destructing one-time links.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" class="footer-link-btn">Home</a>
+          <a href="index.html#how-it-works" class="footer-link-btn">How It Works</a>
+          <a href="index.html#faq" class="footer-link-btn">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Encrypted via WebRTC DTLS · No accounts · No file retention</span>
+        <span>Links &amp; QR codes self-destruct after delivery or 3 wrong PINs</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

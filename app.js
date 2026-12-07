@@ -792,7 +792,15 @@
   // =========================================================================
   // RECEIVER FLOW
   // =========================================================================
+  function setRobotsMeta(contentValue) {
+    const robotsEl = $("meta-robots");
+    if (robotsEl) {
+      robotsEl.setAttribute("content", contentValue);
+    }
+  }
+
   function initReceiver(roomId) {
+    setRobotsMeta("noindex, nofollow");
     showView("receiver");
     updateNetworkIndicator("Connecting to room...");
 
@@ -1190,6 +1198,15 @@
         $("how-it-works").scrollIntoView({ behavior: "smooth" });
       } else {
         window.location.href = `${window.location.pathname}#how-it-works`;
+      }
+    });
+    $("footer-faq-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!senderHasActiveShare && !window.location.search.includes("room=")) {
+        openHome();
+        $("faq").scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.href = `${window.location.pathname}#faq`;
       }
     });
 

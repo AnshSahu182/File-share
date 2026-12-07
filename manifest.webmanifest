@@ -1,0 +1,16 @@
+{
+  "name": "ZeroVault Drop",
+  "short_name": "ZeroVault",
+  "description": "Zero-upload, 6-digit PIN-gated peer-to-peer file sharing with self-destructing links and QR codes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
