@@ -4,31 +4,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroVault Drop — Share Files Directly Without Uploading | 6-Digit PIN &amp; QR</title>
+  <title>ZeroVault Drop — Free P2P File Share &amp; Direct File Transfer (PIN + QR)</title>
   <meta name="description"
-    content="Send and receive files directly browser-to-browser with 0 MB server storage. Protected by a one-time 6-digit PIN (max 3 attempts), QR code, and auto-destructing links." />
+    content="Free P2P file share and encrypted direct file transfer with no upload. Send large files browser-to-browser using a 6-digit PIN, QR share link, and auto-destructing rooms." />
   <meta name="keywords"
-    content="peer to peer file sharing, send files without uploading, webrtc file transfer, pin protected file share, qr code file transfer, self destructing file share" />
+    content="fileshare, file share, file transfer, send files, share files, p2p share, webrtc, qr share, pin share, no upload, private transfer, secure share, direct transfer, browser share, send large files, encrypted, filedrop" />
   <meta name="author" content="ZeroVault Drop" />
+  <meta name="application-name" content="ZeroVault Drop" />
   <meta name="robots" id="meta-robots" content="index, follow" />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://fileshare-henna-nine.vercel.app/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://fileshare-henna-nine.vercel.app/sitemap.xml" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="ZeroVault Drop — Free P2P File Share &amp; Direct File Transfer" />
   <meta property="og:description"
-    content="Zero-upload WebRTC file sharing guarded by a 6-digit PIN, QR code, and automatic link destruction after transfer." />
+    content="Free zero-upload WebRTC file share guarded by a 6-digit PIN, QR code, and automatic link destruction after transfer." />
   <meta property="og:url" content="https://fileshare-henna-nine.vercel.app/" />
   <meta property="og:site_name" content="ZeroVault Drop" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="ZeroVault Drop — Share Files Directly Without Uploading" />
+  <meta name="twitter:title" content="ZeroVault Drop — Free P2P File Share &amp; Direct File Transfer" />
   <meta name="twitter:description"
-    content="Send files browser-to-browser with 0 MB cloud storage, a 6-digit PIN gate, and self-destructing links." />
+    content="Send files directly browser-to-browser with 0 MB cloud storage, QR share, a 6-digit PIN gate, and self-destructing links." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,12 +44,28 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ZeroVault Drop",
+    "alternateName": ["ZeroVault", "ZeroVault File Share", "ZeroVault P2P"],
+    "url": "https://fileshare-henna-nine.vercel.app/",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "ZeroVault Drop",
+    "alternateName": ["ZeroVault", "ZeroVault File Share"],
     "url": "https://fileshare-henna-nine.vercel.app/",
-    "description": "Free browser-based peer-to-peer file sharing application that streams files directly without uploading or storing them on servers, protected by a 6-digit PIN and auto-destructing links.",
+    "description": "Free peer-to-peer file share and encrypted direct file transfer app that streams files browser-to-browser with no upload, protected by a 6-digit PIN, QR code, and self-destructing links.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-07",
+    "keywords": "fileshare, file share, file transfer, send files, p2p share, webrtc, qr share, pin share, no upload, private transfer, send large files",
     "browserRequirements": "Requires a modern browser with WebRTC support",
     "offers": {
       "@type": "Offer",
@@ -55,8 +74,9 @@
     },
     "featureList": [
       "Zero server file storage (0 MB uploaded)",
-      "Encrypted WebRTC browser-to-browser streaming",
+      "Encrypted WebRTC browser-to-browser file transfer",
       "Random 6-digit PIN gate verified by sender",
+      "Instant QR share code and one-time link",
       "Automatic link and QR destruction after 3 wrong PINs",
       "Single-use links that expire once all files finish transferring"
     ]
@@ -135,6 +155,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab must remain open and connected to the internet while the receiver downloads the files."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ZeroVault Drop a free file share for large files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ZeroVault Drop is a 100% free P2P file transfer web app with no account required. Because chunks stream directly between browsers over WebRTC without cloud storage, you can send large files across devices without server storage caps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use QR share to send files from PC to phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select files on your PC to generate a QR share code and 6-digit PIN, scan the QR code with your phone camera, and enter the PIN to receive files directly on mobile."
         }
       }
     ]
@@ -371,6 +407,44 @@
         </div>
       </section>
 
+      <!-- Use Cases & Capabilities (Targets 1-3 word search intents naturally) -->
+      <section id="use-cases" class="guide-section" aria-label="Popular File Sharing Use Cases">
+        <div class="section-heading">
+          <span class="section-eyebrow">Built For Every Transfer</span>
+          <h2>Fast file share, QR share &amp; private P2P transfer</h2>
+        </div>
+
+        <div class="usecase-grid">
+          <article class="usecase-card">
+            <h3>Direct File Transfer</h3>
+            <p>Send files PC to phone, Mac to Windows, or across continents with encrypted browser-to-browser speed.</p>
+          </article>
+          <article class="usecase-card">
+            <h3>Instant QR Share</h3>
+            <p>Generate a scannable QR code or short link to move photos, videos, PDFs, or APKs without typing URLs.</p>
+          </article>
+          <article class="usecase-card">
+            <h3>No-Upload FileDrop</h3>
+            <p>Keep sensitive documents off cloud servers—files stream directly in real time with zero server storage.</p>
+          </article>
+          <article class="usecase-card">
+            <h3>Send Large Files Free</h3>
+            <p>No sign-up, no paywalls, and no cloud upload delays—just select files, share the PIN, and stream live.</p>
+          </article>
+        </div>
+
+        <div class="keyword-strip" aria-label="Key capabilities">
+          <span class="kw-pill">File Share</span>
+          <span class="kw-pill">File Transfer</span>
+          <span class="kw-pill">P2P Share</span>
+          <span class="kw-pill">QR Share</span>
+          <span class="kw-pill">PIN Share</span>
+          <span class="kw-pill">WebRTC</span>
+          <span class="kw-pill">No Upload</span>
+          <span class="kw-pill">Encrypted</span>
+        </div>
+      </section>
+
       <!-- AEO Direct-Answer FAQ -->
       <section id="faq" class="guide-section" aria-label="Frequently Asked Questions">
         <div class="section-heading">
@@ -411,6 +485,19 @@
             <h3>Do both sender and receiver need to be connected to the internet at the same time?</h3>
             <p>Yes. Because ZeroVault Drop never uploads files to intermediate cloud storage, the sender's browser tab
               must remain open and connected to the internet while the receiver downloads the files.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Is ZeroVault Drop a free file share for large files?</h3>
+            <p>Yes. ZeroVault Drop is a 100% free P2P file transfer web app with no account required. Because chunks stream
+              directly between browsers over WebRTC without cloud storage, you can send large files across devices
+              without server storage caps.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Can I use QR share to send files from PC to phone?</h3>
+            <p>Yes. Select files on your PC to generate a QR share code and 6-digit PIN, scan the QR code with your
+              phone camera, and enter the PIN to receive files directly on mobile.</p>
           </article>
         </div>
       </section>
@@ -630,6 +717,7 @@
           <button id="footer-send-link" class="footer-link-btn" type="button">Send Files</button>
           <button id="footer-recv-link" class="footer-link-btn" type="button">Receive Files</button>
           <a href="#how-it-works" id="footer-how-link" class="footer-link-btn">How It Works</a>
+          <a href="how-it-works.html" class="footer-link-btn">Transfer Guide</a>
           <a href="#faq" id="footer-faq-link" class="footer-link-btn">FAQ</a>
           <a href="security.html" class="footer-link-btn">Security</a>
         </div>
