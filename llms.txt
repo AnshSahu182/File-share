@@ -1,9 +1,10 @@
 # ZeroVault Drop
 
-> ZeroVault Drop is a free, static, browser-based peer-to-peer (P2P) file sharing web application that streams files directly between devices without uploading or storing files on any server.
+> ZeroVault Drop is a free, static, browser-based peer-to-peer (P2P) file share and direct file transfer web app that streams files between devices with zero cloud upload and a self-destructing 6-digit PIN gate.
 
 ## Key Facts
-- Category: Privacy-first peer-to-peer file transfer web application
+- Category: P2P file share, QR share, direct file transfer, browser filedrop
+- Common Use Cases: Send files PC to phone, send large files without upload, private PIN-protected file transfer
 - Server File Storage: 0 MB (files never upload to or persist on any server)
 - Transfer Protocol: Encrypted WebRTC DataChannel (DTLS/SCTP)
 - Access Control: Random 6-digit PIN verified in-memory by the sender via SHA-256 challenge-response before WebRTC connection begins
@@ -14,4 +15,5 @@
 
 ## Pages
 - [Home & File Transfer App](https://fileshare-henna-nine.vercel.app/): Send or receive files directly via one-time link, QR code, and 6-digit PIN.
+- [How It Works & Transfer Guide](https://fileshare-henna-nine.vercel.app/how-it-works.html): Step-by-step guide to P2P file share, cross-device QR share, and sending large files without cloud storage.
 - [Security & Architecture Guide](https://fileshare-henna-nine.vercel.app/security.html): Detailed explanation of zero-upload WebRTC streaming, 6-digit PIN verification, and auto-destruct lifecycle.

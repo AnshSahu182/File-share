@@ -603,6 +603,58 @@ h2 {
   line-height: 1.55;
 }
 
+/* Use-Case Grid & Keyword Strip */
+.usecase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.usecase-card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.usecase-card:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  transform: translateY(-2px);
+}
+
+.usecase-card h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary-bright);
+  margin-bottom: 5px;
+}
+
+.usecase-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.keyword-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kw-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #d4d4d8;
+  background: rgba(24, 24, 27, 0.85);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
 /* Security Article Page */
 .article-sections {
   display: flex;
@@ -1206,6 +1258,7 @@ h2 {
 
   .choice-grid,
   .features-grid,
+  .usecase-grid,
   .share-grid {
     grid-template-columns: 1fr;
   }
